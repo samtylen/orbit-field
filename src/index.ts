@@ -1,6 +1,8 @@
-// Framework-free core. The canvas wrapper (createField) arrives in the next milestone.
+// Framework-free core.
 export const VERSION = "0.0.0";
 
+export { createField } from "./core/createField";
+export type { Field } from "./core/createField";
 export { palettes } from "./core/palettes";
 export { resolveOptions } from "./core/options";
 export { createParticles, particleCount } from "./core/particles";

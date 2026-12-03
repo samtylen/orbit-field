@@ -5,25 +5,33 @@ export const REFERENCE_FRAME_MS = 1000 / 60;
 /** Longest time step used, so a long pause (hidden tab) does not make dots jump. */
 export const MAX_DT_MS = 32;
 const MIN_RIPPLE_STRENGTH = 0.03;
+const scratch: { x: number; y: number } = { x: 0, y: 0 };
 
 export type PhysicsParams = Pick<ResolvedOptions, "spring" | "damping" | "pointer" | "ripples">;
 
-/** Where a dot wants to be at time `timeMs`: on its orbit around the centre, or drifting near its home spot. */
-export function targetFor(p: Particle, timeMs: number, width: number, height: number): { x: number; y: number } {
-  const centerX = width * 0.5;
-  const centerY = height * 0.44;
+interface Point {
+  x: number;
+  y: number;
+}
+
+/** Writes where a dot wants to be at time `timeMs` into `out`: on its orbit around the centre, or drifting near its home spot. */
+function targetInto(out: Point, p: Particle, timeMs: number, width: number, height: number): void {
   if (p.isRing) {
     const angle = p.baseAngle + timeMs * p.speed;
     const wobble = Math.sin(timeMs * 0.0008 + p.phase) * 14;
-    return {
-      x: centerX + Math.cos(angle) * (p.baseRadiusX + wobble),
-      y: centerY + Math.sin(angle) * (p.baseRadiusY + wobble * 0.6) - Math.cos(timeMs * 0.0006 + p.phase) * 6,
-    };
+    out.x = width * 0.5 + Math.cos(angle) * (p.baseRadiusX + wobble);
+    out.y = height * 0.44 + Math.sin(angle) * (p.baseRadiusY + wobble * 0.6) - Math.cos(timeMs * 0.0006 + p.phase) * 6;
+  } else {
+    out.x = p.ambientX + Math.sin(timeMs * 0.00035 + p.phase) * 26;
+    out.y = p.ambientY + Math.cos(timeMs * 0.00042 + p.phase * 1.3) * 20;
   }
-  return {
-    x: p.ambientX + Math.sin(timeMs * 0.00035 + p.phase) * 26,
-    y: p.ambientY + Math.cos(timeMs * 0.00042 + p.phase * 1.3) * 20,
-  };
+}
+
+/** Where a dot wants to be at time `timeMs` (returns a new object; `step` itself reuses one to avoid garbage every frame). */
+export function targetFor(p: Particle, timeMs: number, width: number, height: number): { x: number; y: number } {
+  const out = { x: 0, y: 0 };
+  targetInto(out, p, timeMs, width, height);
+  return out;
 }
 
 /** Adds a ripple at the given point. If too many are alive, the oldest is dropped. */
@@ -59,9 +67,10 @@ export function step(state: FieldState, dtMs: number, timeMs: number, params: Ph
 
   const damping = Math.pow(params.damping, k);
   const pointerOn = params.pointer !== false && pointer !== null && pointer.active;
+  const target = scratch;
 
   for (const p of particles) {
-    const target = targetFor(p, timeMs, width, height);
+    targetInto(target, p, timeMs, width, height);
     if (!p.placed) {
       p.x = target.x;
       p.y = target.y;
