@@ -1,0 +1,95 @@
+{
+  "info": {
+    "allocationBytesPerFrame": 4771.08,
+    "repeats": 3,
+    "date": "2026-12-03",
+    "browser": "Chrome/158.0.8127.108",
+    "machine": "Apple M4, 24 GB RAM, darwin 27.2.0",
+    "framesPerScenario": 600,
+    "warmupFramesDiscarded": 60,
+    "note": "headless Chrome, software rendering (--disable-gpu). Work per frame = time inside the animation-frame callback (orbit-field's own JavaScript and canvas commands); it excludes the browser's painting. Chrome's CPU slowdown pauses the page between tasks and does not stretch very short tasks, so slowdown scenarios report frame steadiness only. A laptop is not a phone."
+  },
+  "results": [
+    {
+      "scenario": "340 dots (default), 1x display",
+      "repeats": 3,
+      "framesEach": 600,
+      "workMs": {
+        "mean": 0.14,
+        "median": 0.1,
+        "p95": 0.2,
+        "p99": 0.3,
+        "worstMaxAcrossRepeats": 0.4
+      },
+      "fps": 60,
+      "lateFramesPercent": 0,
+      "calibrationMsPerRepeat": [
+        24.8,
+        24.1,
+        24
+      ]
+    },
+    {
+      "scenario": "340 dots, cursor moving and clicking",
+      "repeats": 3,
+      "framesEach": 600,
+      "workMs": {
+        "mean": 0.18,
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.4,
+        "worstMaxAcrossRepeats": 0.5
+      },
+      "fps": 60,
+      "lateFramesPercent": 0,
+      "calibrationMsPerRepeat": [
+        30.6,
+        28.9,
+        25.8
+      ]
+    },
+    {
+      "scenario": "1000 dots, 1x display",
+      "repeats": 3,
+      "framesEach": 600,
+      "workMs": {
+        "mean": 0.4,
+        "median": 0.4,
+        "p95": 0.6,
+        "p99": 0.9,
+        "worstMaxAcrossRepeats": 1.2
+      },
+      "fps": 60,
+      "lateFramesPercent": 0,
+      "calibrationMsPerRepeat": [
+        29.9,
+        30.6,
+        29.6
+      ]
+    },
+    {
+      "scenario": "340 dots, 2x display, 4x CPU slowdown",
+      "repeats": 3,
+      "framesEach": 600,
+      "fps": 60,
+      "lateFramesPercent": 0,
+      "calibrationMsPerRepeat": [
+        90.6,
+        92.9,
+        94.6
+      ]
+    },
+    {
+      "scenario": "340 dots, 2x display, 6x CPU slowdown, cursor and clicks",
+      "repeats": 3,
+      "framesEach": 600,
+      "fps": 60,
+      "lateFramesPercent": 0,
+      "calibrationMsPerRepeat": [
+        143.3,
+        143.4,
+        143
+      ]
+    }
+  ]
+}

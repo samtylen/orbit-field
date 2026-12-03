@@ -78,7 +78,9 @@ export function createField(canvas: HTMLCanvasElement, options: FieldOptions = {
   function render(): void {
     const c = ctx!;
     c.clearRect(0, 0, state.width, state.height);
-    for (const p of state.particles) {
+    const list = state.particles;
+    for (let i = 0; i < list.length; i++) {
+      const p = list[i] as (typeof list)[number];
       c.globalAlpha = p.alpha;
       c.fillStyle = p.color;
       c.beginPath();

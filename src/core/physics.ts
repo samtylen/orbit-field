@@ -69,21 +69,26 @@ export function step(state: FieldState, dtMs: number, timeMs: number, params: Ph
   const pointerOn = params.pointer !== false && pointer !== null && pointer.active;
   const target = scratch;
 
-  for (const p of particles) {
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i] as Particle;
     targetInto(target, p, timeMs, width, height);
+    let x = p.x;
+    let y = p.y;
+    let vx = p.vx;
+    let vy = p.vy;
     if (!p.placed) {
-      p.x = target.x;
-      p.y = target.y;
+      x = target.x;
+      y = target.y;
       p.placed = true;
     }
 
-    let ax = (target.x - p.x) * params.spring;
-    let ay = (target.y - p.y) * params.spring;
+    let ax = (target.x - x) * params.spring;
+    let ay = (target.y - y) * params.spring;
 
     if (pointerOn && params.pointer && pointer) {
       const { radius, strength, swirl } = params.pointer;
-      const dx = p.x - pointer.x;
-      const dy = p.y - pointer.y;
+      const dx = x - pointer.x;
+      const dy = y - pointer.y;
       const distSq = dx * dx + dy * dy;
       if (distSq < radius * radius && distSq > 0.01) {
         const dist = Math.sqrt(distSq);
@@ -96,9 +101,10 @@ export function step(state: FieldState, dtMs: number, timeMs: number, params: Ph
     }
 
     if (params.ripples) {
-      for (const rip of ripples) {
-        const dx = p.x - rip.x;
-        const dy = p.y - rip.y;
+      for (let r = 0; r < ripples.length; r++) {
+        const rip = ripples[r] as Ripple;
+        const dx = x - rip.x;
+        const dy = y - rip.y;
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
         const band = Math.abs(dist - rip.radius);
         if (band < params.ripples.band) {
@@ -109,11 +115,15 @@ export function step(state: FieldState, dtMs: number, timeMs: number, params: Ph
       }
     }
 
-    p.vx += ax * k;
-    p.vy += ay * k;
-    p.vx *= damping;
-    p.vy *= damping;
-    p.x += p.vx * k;
-    p.y += p.vy * k;
+    vx += ax * k;
+    vy += ay * k;
+    vx *= damping;
+    vy *= damping;
+    x += vx * k;
+    y += vy * k;
+    p.x = x;
+    p.y = y;
+    p.vx = vx;
+    p.vy = vy;
   }
 }
