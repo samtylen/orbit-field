@@ -16,3 +16,10 @@
   - `destroy()` removes every listener, observer, timer and pending frame; safe to call twice.
   - Physics no longer creates an object per dot per frame.
 - 80 tests, plus a check that nine deliberate breakages of the wrapper are all caught; verified on a real canvas in headless Chrome.
+- React wrapper (`orbit-field/react`): `<OrbitField />` and `useOrbitField(ref, options)`.
+  - Options are props. A new object with the same contents every render does nothing; a real change updates the running animation; removing a prop returns that option to its default.
+  - Works in React Strict Mode, and renders on the server without touching `window`. The canvas is decorative (`aria-hidden`) and ignores mouse input.
+  - `fieldRef` gives a stable handle (`pause`, `resume`, `update`, `destroy`, `running`) that is safe to use before mount and after unmount.
+  - The React entry imports the core from the package instead of bundling a copy, and is marked `"use client"` for Next.js.
+  - Tested on React 18.3 and 19.3. 94 tests; nine deliberate breakages of the wrapper are all caught; checked in a real browser in Strict Mode.
+- Demo page (`demo/`), published with GitHub Pages: live controls for every main option, a snippet for the current settings, pause, destroy and recreate.

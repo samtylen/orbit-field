@@ -149,8 +149,44 @@ export function installDom() {
     };
   }
 
+  /** For canvases created by something else (React): every canvas draws into a recorder and has a fixed on-screen size. */
+  function patchCanvasPrototype(width = 800, height = 600) {
+    const records = new WeakMap<HTMLCanvasElement, { frames: Dot[][]; ctx: Record<string, unknown> }>();
+    const recordFor = (c: HTMLCanvasElement) => {
+      let r = records.get(c);
+      if (!r) {
+        const frames: Dot[][] = [];
+        const ctx: Record<string, unknown> = {
+          globalAlpha: 1,
+          fillStyle: "#000",
+          clearRect() {
+            frames.push([]);
+          },
+          beginPath() {},
+          fill() {},
+          setTransform() {},
+          arc(x: number, y: number, rr: number) {
+            (frames[frames.length - 1] ?? (frames[0] = [])).push({ x, y, r: rr, alpha: Number(ctx.globalAlpha), color: String(ctx.fillStyle) });
+          },
+        };
+        r = { frames, ctx };
+        records.set(c, r);
+      }
+      return r;
+    };
+    override(HTMLCanvasElement.prototype, "getContext", function (this: HTMLCanvasElement) {
+      return recordFor(this).ctx;
+    });
+    override(HTMLCanvasElement.prototype, "getBoundingClientRect", () => ({ left: 0, top: 0, right: width, bottom: height, x: 0, y: 0, width, height, toJSON() {} }));
+    return {
+      lastFrame: (c: HTMLCanvasElement): Dot[] => recordFor(c).frames[recordFor(c).frames.length - 1] ?? [],
+      frameCount: (c: HTMLCanvasElement) => recordFor(c).frames.length,
+    };
+  }
+
   const h = {
     makeCanvas,
+    patchCanvasPrototype,
     /** Runs every pending animation frame callback once, at the given clock time. */
     flush(timeMs: number) {
       const pending = [...rafQueue];
