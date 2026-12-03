@@ -1,5 +1,5 @@
 // Framework-free core.
-export const VERSION = "0.0.0";
+export const VERSION = "0.1.0";
 
 export { createField } from "./core/createField";
 export type { Field } from "./core/createField";

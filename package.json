@@ -1,6 +1,6 @@
 {
   "name": "orbit-field",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Tiny, accessible animated dot-ring background for the web. Framework-free core plus a React wrapper. No runtime dependencies.",
   "license": "MIT",
   "author": "Kweku Sam",

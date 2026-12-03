@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-03)
 
 - Repository created, build, test and CI scaffolding. Nothing published yet.
 - Core, no canvas yet: pure `step()` physics, particle layout, seeded random generator, validated options with safe fallbacks, colour presets (`neutral`, `multicolor`).

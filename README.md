@@ -4,7 +4,7 @@ A small animated background for web pages. A ring of dots drifts and orbits, spr
 
 **Live demo:** https://samtylen.github.io/orbit-field/
 
-**Status: not published to npm yet (version 0.0.0).**
+**Status: version 0.1.0, first release. Expect small changes before 1.0.**
 
 - Plain TypeScript core, plus a small React component
 - No runtime dependencies
@@ -15,8 +15,6 @@ A small animated background for web pages. A ring of dots drifts and orbits, spr
 Many particle-background packages already exist. This one aims to be small, accessible and well tested, nothing more.
 
 ## Install
-
-Not on npm yet. Once published:
 
 ```bash
 npm install orbit-field
